@@ -1,0 +1,17 @@
+Origin: Dynamic Stage
+Label: Dynamic Stage
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm64
+Components: main
+Description: Stage Manager Reimagined for iPhone, rebuilt for rootless jailbreaks
+Date: Sat, 05 Dec 2026 12:38:26 GMT
+MD5Sum:
+ 79dc60e5407cab5e0cfe90c901d9a856 137925 Packages
+ 103a792935531efe97fd1801f4642b5a 17953 Packages.gz
+ f67a1e9b849152fa858a3ffece206931 15307 Packages.bz2
+SHA256:
+ cc91966d4bd22d0b41c3b71b4a58eb787b366d11caf864748a95a46b9a6d0607 137925 Packages
+ c63939a45d329527a28c596cb9b6ff24168547f1d37075f703061248f7c201bf 17953 Packages.gz
+ 74b2ca16cf2fdfd256abde8a8c4e56ccbd033333cdae0368c028e50aa74e5b10 15307 Packages.bz2

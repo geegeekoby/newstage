@@ -3,6 +3,7 @@ obj/
 _deb_recovery/
 _clean_918_rebuild/
 *.deb
+!public/debs/*.deb
 *.tar.gz
 *.bundle
 .DS_Store

@@ -1,1 +1,13 @@
-{"class":"FeaturedBannersView","itemCornerRadius":12,"itemSize":"{263, 148}","itemTitleFontSize":15,"banners":[{"title":"Dynamic Stage","package":"com.recreated.dynamicstage","url":"https://geegeekoby.github.io/newstage/depiction.json","image":"https://geegeekoby.github.io/newstage/assets/banner.png","hideShadow":false,"displayText":true}]}
+{
+  "packages": [
+    "com.recreated.dynamicstage"
+  ],
+  "banner": {
+    "title": "Dynamic Stage",
+    "subtitle": "Stage Manager Reimagined for iPhone",
+    "action": {
+      "type": "install",
+      "identifier": "com.recreated.dynamicstage"
+    }
+  }
+}

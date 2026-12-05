@@ -1,9 +1,8 @@
-﻿.theos/
+.theos/
 obj/
 _deb_recovery/
 _clean_918_rebuild/
-*.deb
-!public/debs/*.deb
+packages/*.deb
 *.tar.gz
 *.bundle
 .DS_Store

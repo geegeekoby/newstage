@@ -1,0 +1,5 @@
+*.deb binary
+*.gz binary
+*.bz2 binary
+*.png binary
+*.dylib binary

@@ -1,0 +1,8 @@
+Package: com.recreated.dsmsginspect
+Name: DSMsgInspect
+Depends: mobilesubstrate
+Version: 1.0
+Architecture: iphoneos-arm64
+Description: Messages input bar inspection tool
+Maintainer: Kilo
+Section: Tweaks

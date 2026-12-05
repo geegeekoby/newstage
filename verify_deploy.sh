@@ -1,0 +1,2 @@
+#!/bin/bash
+sshpass -p 'alpine' ssh root@192.168.68.51 "ls -la /var/jb/Library/MobileSubstrate/DynamicLibraries/DynamicStage*.dylib /var/jb/Library/MobileSubstrate/DynamicLibraries/DynamicStageApp*.plist 2>&1"

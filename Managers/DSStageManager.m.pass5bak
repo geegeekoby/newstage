@@ -1,0 +1,881 @@
+#import "DSStageManager.h"
+#import "DSConstants.h"
+#import "DSStageContainerView.h"
+#import "DSAppPickerViewController.h"
+#import "DSSceneHost.h"
+
+@interface UIScreen (DSStagePrivate)
+- (CGFloat)_displayCornerRadius;
+@end
+
+BOOL DSStage742MessagesStaged(void) {
+    return NO;
+}
+
+NSString *DSFocus755LastFor(NSString *bundle, CFAbsoluteTime *at) {
+    return nil;
+}
+
+BOOL DSStageCardOnScreenFast(void) {
+    return NO;
+}
+
+BOOL DSStageDragSettlingFast(double window) {
+    return NO;
+}
+
+BOOL DSStageVisibleFast(void) {
+    return NO;
+}
+
+BOOL DSStageHasSceneHostFast(void) {
+    return NO;
+}
+
+BOOL DSStageHasParkedCardFast(void) {
+    return NO;
+}
+
+BOOL DSStageGestureRelevantFast(void) {
+    return NO;
+}
+
+BOOL DSStageRestoreSettlingFast(double window) {
+    return NO;
+}
+
+BOOL DSPhoneSize683HidesKeyCopies(void) {
+    return NO;
+}
+
+void DSPhoneSize683ConsiderContextHost(UIView *view) {
+}
+
+void DSPhoneSize683RestoreKeyCopies(NSString *why) {
+}
+
+void DSStageNoteBundleKilled(NSString *bundleIdentifier) {
+}
+
+void DSStageNoteFrontDisplayChanged(id display) {
+}
+
+static DSStageManager *_sharedManagerShared = nil;
+static dispatch_once_t _sharedManagerToken;
+static BOOL _sSystemEdgePullAvailable = NO;
+
+@implementation DSStageManager
+- (id)init {
+  self = [super init];
+  if (self) {
+    _state = 0;
+    _loadedAppHashes = [NSMutableSet set];
+    _listeningAppHashes = [NSMutableSet set];
+    _remoteKeyboardHashes = [NSMutableSet set];
+    _keyboardFrame = [NSValue valueWithCGRect:CGRectZero];
+  }
+  return self;
+}
+- (void)publishTraceContext:(id)arg1 {}
+- (void)activate {}
+- (void)buildWindow {}
+- (void)preferencesChanged {}
+- (BOOL)keyfocus772On { return 0;}
+- (id)keyfocus772Blocker:(id)arg1 { return nil;}
+- (BOOL)keyfocus772KeysLost:(id)arg1 why:(id)arg2 { return 0;}
+- (BOOL)keyfocus773Reassert:(id)arg1 attempt:(id)arg2 why:(id)arg3 { return 0;}
+- (void)rekey775:(id)arg1 attempt:(id)arg2 why:(id)arg3 {}
+- (void)keyfocus772AfterRestore:(id)arg1 {}
+- (void)takeKeyWindowForStageChrome {}
+- (void)takeKeyWindow {}
+- (void)giveBackKeyWindow {}
+- (void)preparePickerForSearchKeyboard {}
+- (void)observeKeyboard {}
+- (void)logKeys:(id)arg1 {}
+- (void)logLift:(id)arg1 {}
+- (id)lowerStageLiftSummary:(id)arg1 { return nil;}
+- (void)keyboardWillShow:(id)arg1 {}
+- (void)keyboardFrameWillChange:(id)arg1 {}
+- (void)keyboardFrameWillChange697:(id)arg1 {}
+- (void)keyboardWillHide:(id)arg1 {}
+- (id)primaryHostedBundleIdentifier { return nil;}
+- (BOOL)keys697StageAway { return 0;}
+- (BOOL)keys697CardAwayForBundle:(id)arg1 { return 0;}
+- (BOOL)stagedTypingSessionActive { return 0;}
+- (BOOL)shouldRestoreKeyboardPlacementAfterDismiss:(id)arg1 { return 0;}
+- (id)type755TypingOwner { return nil;}
+- (void)type755NoteArbiter:(id)arg1 frame:(id)arg2 source:(id)arg3 {}
+- (void)focus755Log:(id)arg1 source:(id)arg2 {}
+- (BOOL)shouldIgnoreForeignKeyboardEventFrom:(id)arg1 onScreen:(id)arg2 { return 0;}
+- (void)keyboardOnScreen:(id)arg1 frame:(id)arg2 source:(id)arg3 {}
+- (void)keyboardOnScreen697:(id)arg1 frame:(id)arg2 source:(id)arg3 {}
+- (BOOL)isPickerSearchActive { return 0;}
+- (BOOL)stagedKeyboardFieldIsEditing { return 0;}
+- (BOOL)shouldForwardHostedKeyboardText { return 0;}
+- (void)forwardHostedKeyboardText:(id)arg1 {}
+- (void)forwardHostedKeyboardDelete {}
+- (void)clearHostedKeyboardBands {}
+- (void)clipHostedSceneForKeyboardBandOnSlot:(id)arg1 {}
+- (void)extendHostedSceneForKeyboard:(id)arg1 source:(id)arg2 {}
+- (void)beginMessagesKeyboardWatch:(id)arg1 {}
+- (void)watchMessagesKeyboardAttempt:(id)arg1 generation:(id)arg2 watch:(id)arg3 frame:(id)arg4 {}
+- (BOOL)springBoardIsDrawingKeyboard { return 0;}
+- (void)noteHostedAppKeyboard:(id)arg1 frame:(id)arg2 source:(id)arg3 {}
+- (id)slotForHostedBundle:(id)arg1 { return nil;}
+- (void)ensureStagedKeyboardField {}
+- (void)driveStagedKeyboardForBundle:(id)arg1 slot:(id)arg2 generation:(id)arg3 attempt:(id)arg4 {}
+- (void)ensureStagedKeyboardForBundle:(id)arg1 slot:(id)arg2 generation:(id)arg3 attempt:(id)arg4 {}
+- (void)postMessagesKeyboardShown:(id)arg1 {}
+- (BOOL)bundlePrefersHostedTextFieldKeyboard:(id)arg1 { return 0;}
+- (void)applyHostedKeyboardChrome:(id)arg1 {}
+- (void)raiseSpringBoardKeyboardForHostedBundle:(id)arg1 slot:(id)arg2 {}
+- (BOOL)kbfocus801IsActive { return 0;}
+- (id)kbfocus801FocusController { return nil;}
+- (id)kbfocus801HostForBundle:(id)arg1 { return nil;}
+- (void)kbfocus801ReleaseIfNeeded:(id)arg1 {}
+- (BOOL)kbfocus802On { return 0;}
+- (void)kbfocus802NoteVerdict:(id)arg1 show:(id)arg2 visible:(id)arg3 {}
+- (void)kbfocus802RequestForBundle:(id)arg1 {}
+- (void)showStagedKeyboardLikePickerForBundle:(id)arg1 {}
+- (void)hideStagedKeyboardLikePicker {}
+- (BOOL)kb744CardOwnsKeyboard:(id)arg1 { return 0;}
+- (void)kb744DismissForCard:(id)arg1 why:(id)arg2 {}
+- (void)collapseHostedKeyboardLift {}
+- (void)keepStagedKeyboardField {}
+- (void)noteStagedAppKeyboardRequest:(id)arg1 {}
+- (id)hostedBundleForStagedKeyboard { return nil;}
+- (void)stagedKeyboardInsertText:(id)arg1 {}
+- (void)stagedKeyboardDeleteBackward {}
+- (void)stagedKeyboardDidEnd {}
+- (BOOL)isHostingBundleIdentifier:(id)arg1 { return 0;}
+- (id)cameraHostForBundleIdentifier:(id)arg1 slot:(id)arg2 { return nil;}
+- (id)cameraStateSummaryForBundleIdentifier:(id)arg1 { return nil;}
+- (id)hostedProcessIdentifierForBundleIdentifier:(id)arg1 { return nil;}
+- (id)hostedBundleIdentifiers { return nil;}
+- (id)visibleHostForBundleIdentifier:(id)arg1 { return nil;}
+- (void)setCameraTall:(id)arg1 forBundleIdentifier:(id)arg2 why:(id)arg3 {}
+- (BOOL)cameraTallForBundleIdentifier:(id)arg1 { return 0;}
+- (id)cameraTallBundleIdentifiers { return nil;}
+- (BOOL)stagedKeyboardIsUp { return 0;}
+- (id)stageCardScreenFrameForBundleIdentifier:(id)arg1 cornerRadius:(id)arg2 { return nil;}
+- (BOOL)appKeepsItsOwnKeyboard:(id)arg1 { return 0;}
+- (BOOL)hostedKeyboardStaysWithTheApp { return 0;}
+- (BOOL)keyboardSourceAffectsLayout:(id)arg1 keyboard:(id)arg2 { return 0;}
+- (id)keyboardFrameOnDisplay:(id)arg1 { return nil;}
+- (id)keyboardFrameForLift:(id)arg1 { return nil;}
+- (id)keyboardFrameKeepingQuickBar:(id)arg1 reportedHeight:(id)arg2 { return nil;}
+- (id)keyboardFrameForHostedApp:(id)arg1 { return nil;}
+- (void)logBeeperKeyboardDecision:(id)arg1 source:(id)arg2 keyboard:(id)arg3 slot:(id)arg4 lift:(id)arg5 {}
+- (void)noteAppReportedKeyboardLine:(id)arg1 {}
+- (BOOL)ghost745IsGhost:(id)arg1 source:(id)arg2 { return 0;}
+- (BOOL)core747On { return 0;}
+- (id)ks747RankForSource:(id)arg1 { return nil;}
+- (void)ks747NoteArbiter:(id)arg1 frame:(id)arg2 owner:(id)arg3 {}
+- (id)ks747Resolve:(id)arg1 source:(id)arg2 { return nil;}
+- (void)move747Cancel:(id)arg1 {}
+- (BOOL)core748On { return 0;}
+- (BOOL)core750On { return 0;}
+- (id)host750StateFor:(id)arg1 card:(id)arg2 { return nil;}
+- (BOOL)host754On { return 0;}
+- (void)host754QueueTick:(id)arg1 {}
+- (void)keys756Restored:(id)arg1 {}
+- (void)host750Tick {}
+- (BOOL)anim748On { return 0;}
+- (void)scene748Settle:(id)arg1 after:(id)arg2 {}
+- (void)scene748SettleNow:(id)arg1 {}
+- (void)noteKeyboardFrame:(id)arg1 source:(id)arg2 duration:(id)arg3 {}
+- (BOOL)sync725On { return 0;}
+- (BOOL)sync725OldTimingFor:(id)arg1 { return 0;}
+- (BOOL)fast743OwnerIsMessages { return 0;}
+- (void)fast743KeysHiding:(id)arg1 {}
+- (void)sync725NoteKeyboard:(id)arg1 {}
+- (void)sync725Later:(id)arg1 {}
+- (void)noteKeyboardFrame703:(id)arg1 source:(id)arg2 duration:(id)arg3 {}
+- (id)slotOnBottomHalf { return nil;}
+- (id)hostedBundleForKeyboardNotifications { return nil;}
+- (void)setForegroundForAllHostedApps:(id)arg1 {}
+- (id)slotOwningKeyboardSource:(id)arg1 { return nil;}
+- (id)liftOffsetForSlot:(id)arg1 { return nil;}
+- (id)maxLiftForSlot:(id)arg1 state:(id)arg2 { return nil;}
+- (void)restoreCardStackingOrder {}
+- (void)bringCardAboveItsPartner:(id)arg1 {}
+- (BOOL)slotIsBottomOfTwoStages:(id)arg1 { return 0;}
+- (id)stageCardFrameForSlot:(id)arg1 { return nil;}
+- (void)classifySlotForBundle:(id)arg1 slot:(id)arg2 {}
+- (id)restingScreenFrameForSlot:(id)arg1 { return nil;}
+- (void)storeRestingFrameForBundle:(id)arg1 slot:(id)arg2 cardY:(id)arg3 cardH:(id)arg4 restMaxY:(id)arg5 {}
+- (void)setLift:(id)arg1 forSlot:(id)arg2 {}
+- (id)cardYForSlot:(id)arg1 { return nil;}
+- (id)cardHForSlot:(id)arg1 { return nil;}
+- (id)restMaxYForSlot:(id)arg1 { return nil;}
+- (BOOL)cardLivesInDragShell:(id)arg1 { return 0;}
+- (id)stageGeometryDebugSummary { return nil;}
+- (void)noteStageGeometry:(id)arg1 {}
+- (void)setCardY:(id)arg1 cardH:(id)arg2 restMaxY:(id)arg3 forSlot:(id)arg4 {}
+- (id)pinnedBeeperKeyboardFrameForProposed:(id)arg1 { return nil;}
+- (void)handleKeyboardForBundle:(id)arg1 slot:(id)arg2 on:(id)arg3 frame:(id)arg4 {}
+- (void)applyLiftForBundle:(id)arg1 slot:(id)arg2 keysY:(id)arg3 keysH:(id)arg4 cardY:(id)arg5 cardH:(id)arg6 restMaxY:(id)arg7 {}
+- (void)restoreLiftForBundle:(id)arg1 slot:(id)arg2 cardY:(id)arg3 cardH:(id)arg4 restMaxY:(id)arg5 {}
+- (id)fit696KeysTopForSlot:(id)arg1 keyboardY:(id)arg2 { return nil;}
+- (void)fit696RefreshRestingFrameForSlot:(id)arg1 {}
+- (id)battery701TickDelay { return nil;}
+- (void)battery701ListenForUnlock {}
+- (void)perf706KickTick {}
+- (void)blackout696ScheduleTick {}
+- (void)blackout696ScheduleTickAfter:(id)arg1 {}
+- (void)msgdiag714Tick {}
+- (BOOL)spam700OtherCardOnScreen:(id)arg1 { return 0;}
+- (id)heal700ProblemForCard:(id)arg1 { return nil;}
+- (void)heal700Tick {}
+- (void)blackout696Tick {}
+- (void)captureKeyboardBaseForSlot:(id)arg1 {}
+- (void)restoreKeyboardBaseForSlot:(id)arg1 {}
+- (id)unliftedCardBottomForSlot:(id)arg1 { return nil;}
+- (id)liftNeededToClearKeyboard:(id)arg1 forSlot:(id)arg2 { return nil;}
+- (void)hideTopStageOutline {}
+- (id)keys671BundleForCard:(id)arg1 { return nil;}
+- (id)phoneSize675Hosts { return nil;}
+- (void)phoneSize675Log:(id)arg1 line:(id)arg2 every:(id)arg3 {}
+- (id)phoneSize676ProvisionalKeyTopFor:(id)arg1 height:(id)arg2 source:(id)arg3 { return nil;}
+- (void)phoneSize676EarlySignal:(id)arg1 bundle:(id)arg2 height:(id)arg3 at:(id)arg4 {}
+- (void)phoneSize676EarlySwitch:(id)arg1 bundle:(id)arg2 height:(id)arg3 at:(id)arg4 {}
+- (void)phoneSize675NoteKeyboard:(id)arg1 source:(id)arg2 {}
+- (void)phoneSize675Evaluate:(id)arg1 generation:(id)arg2 {}
+- (void)phoneSize678ObserveTouchesOnCard:(id)arg1 {}
+- (BOOL)phoneSize678AlwaysAllowsHost:(id)arg1 { return 0;}
+- (void)launch740AppOpenedFullScreen:(id)arg1 {}
+- (BOOL)black733HostSettled:(id)arg1 { return 0;}
+- (void)ev766Note:(id)arg1 card:(id)arg2 extra:(id)arg3 {}
+- (void)black731Check:(id)arg1 {}
+- (void)phoneSize678HostReady:(id)arg1 {}
+- (BOOL)phoneSize678TouchDown:(id)arg1 card:(id)arg2 count:(id)arg3 { return 0;}
+- (void)phoneSize678TouchDownUnguarded:(id)arg1 card:(id)arg2 count:(id)arg3 {}
+- (void)phoneSize678TouchEnded:(id)arg1 cancelled:(id)arg2 {}
+- (void)phoneSize678Expire:(id)arg1 token:(id)arg2 why:(id)arg3 {}
+- (BOOL)phoneSize683ActiveForBundle:(id)arg1 { return 0;}
+- (BOOL)phoneSize684ActiveForBundle:(id)arg1 { return 0;}
+- (void)phoneSize683EndSession:(id)arg1 {}
+- (void)phoneSize683KeyboardFrom:(id)arg1 on:(id)arg2 height:(id)arg3 at:(id)arg4 {}
+- (void)phoneSize680NoteKeyboardAnimation:(id)arg1 {}
+- (id)kbshow728VisibleCardFor:(id)arg1 { return nil;}
+- (void)kbshow728Arbiter:(id)arg1 source:(id)arg2 {}
+- (void)kbshow728CheckLater:(id)arg1 {}
+- (void)kbshow728Check:(id)arg1 {}
+- (void)phoneSize680KeyboardLayerAskedFor:(id)arg1 at:(id)arg2 {}
+- (void)phoneSize682AskTrigger:(id)arg1 at:(id)arg2 {}
+- (BOOL)phoneSize680KeyboardSignal:(id)arg1 bundle:(id)arg2 on:(id)arg3 height:(id)arg4 at:(id)arg5 { return 0;}
+- (BOOL)keys671AppHasDylib:(id)arg1 { return 0;}
+- (BOOL)keys671CardAppAvoidsKeysItself:(id)arg1 { return 0;}
+- (void)keys672NoteKeyboard:(id)arg1 source:(id)arg2 {}
+- (BOOL)cardShouldDropOntoKeyboard:(id)arg1 { return 0;}
+- (id)dropNeededToSitOnKeyboard:(id)arg1 forCard:(id)arg2 { return nil;}
+- (void)invalidateTopKeyboardWait {}
+- (void)scheduleSettledTopKeyboardMove {}
+- (void)setKeyboardLift:(id)arg1 onCard:(id)arg2 duration:(id)arg3 {}
+- (id)splitKeyboardClearLiftForCard:(id)arg1 keyboard:(id)arg2 { return nil;}
+- (void)applySplitKeyboardShiftForKeyboard:(id)arg1 owner:(id)arg2 {}
+- (void)reapplyBottomKeyboardLift {}
+- (BOOL)shouldKeepKeyboardLiftOnCard:(id)arg1 { return 0;}
+- (void)liftCardBy:(id)arg1 duration:(id)arg2 {}
+- (id)offscreenLiftForCard:(id)arg1 { return nil;}
+- (id)keyboardCompanionLiftForSlot:(id)arg1 { return nil;}
+- (void)refreshRimCatchers {}
+- (void)syncLiftChrome {}
+- (BOOL)bottomSplitIsTypingInCard:(id)arg1 { return 0;}
+- (BOOL)thirdStageIsTypingInCard:(id)arg1 { return 0;}
+- (BOOL)topSplitIsTypingInCard:(id)arg1 { return 0;}
+- (id)sideParkDistanceForCard:(id)arg1 goLeft:(id)arg2 { return nil;}
+- (id)frameWithoutKeyboardShift:(id)arg1 { return nil;}
+- (id)visualScreenFrameForCard:(id)arg1 { return nil;}
+- (void)assignFrame:(id)arg1 toCard:(id)arg2 {}
+- (void)commitSideParkForOwner:(id)arg1 keysUp:(id)arg2 generation:(id)arg3 {}
+- (BOOL)stageHasSideShift:(id)arg1 { return 0;}
+- (BOOL)anyStageHasSideShift { return 0;}
+- (void)clearKeyboardSideShift {}
+- (BOOL)sideParkNeedsUpdate { return 0;}
+- (void)parkStagesForKeyboardOwner:(id)arg1 keysUp:(id)arg2 {}
+- (void)liftCardBy:(id)arg1 slot:(id)arg2 duration:(id)arg3 {}
+- (void)applyAppearance {}
+- (void)native703TraitsChanged:(id)arg1 {}
+- (void)native703Haptic:(id)arg1 {}
+- (id)screenBounds {
+    return [NSValue valueWithCGRect:UIScreen.mainScreen.bounds];
+}
+- (id)displayCornerRadius {
+    UIScreen *screen = UIScreen.mainScreen;
+    if ([screen respondsToSelector:@selector(_displayCornerRadius)]) {
+        CGFloat radius = [screen _displayCornerRadius];
+        if (radius > 1.0) return @(radius);
+    }
+    return @(kDSFallbackDisplayCornerRadius);
+}
+- (id)stageFrameForState:(id)arg1 { return [self restingStageFrameForState:arg1]; }
+- (id)fixedHalfFrame:(id)arg1 {
+    NSInteger half = [(NSNumber *)arg1 integerValue];
+    CGRect screen = [(NSValue *)[self screenBounds] CGRectValue];
+    CGFloat inset = kDSStackCardInset;
+    CGFloat gap = kDSStackSlotGap;
+    CGFloat width = CGRectGetWidth(screen) - inset * 2.0;
+    CGFloat height = CGRectGetHeight(screen);
+    CGFloat slotHeight = floor((height - inset * 2.0 - gap) * 0.5);
+    if (half == 1) {
+        return [NSValue valueWithCGRect:CGRectMake(inset, inset, width, slotHeight)];
+    }
+    return [NSValue valueWithCGRect:CGRectMake(inset, inset + slotHeight + gap, width, slotHeight)];
+}
+- (id)stageCardCornerRadius {
+    CGFloat radius = [(NSNumber *)[self displayCornerRadius] doubleValue] - 10.0;
+    if (radius < 34.0) radius = 34.0;
+    if (radius > 44.0) radius = 44.0;
+    return @(radius);
+}
+- (id)splitPairFrame:(id)arg1 {
+    NSInteger half = [(NSNumber *)arg1 integerValue];
+    CGRect screen = [(NSValue *)[self screenBounds] CGRectValue];
+    CGFloat side = 2.0;
+    CGFloat top = kDSStackCardInset;
+    CGFloat bottom = 4.0;
+    CGFloat gap = 2.0;
+    CGFloat width = CGRectGetWidth(screen) - side * 2.0;
+    CGFloat slotHeight = floor((CGRectGetHeight(screen) - top - bottom - gap) * 0.5);
+    if (half == 1) return [NSValue valueWithCGRect:CGRectMake(side, top, width, slotHeight)];
+    return [NSValue valueWithCGRect:CGRectMake(side, top + slotHeight + gap, width, slotHeight)];
+}
+- (id)restingStageFrameForState:(id)arg1 {
+    DSStageState state = (DSStageState)(uintptr_t)arg1;
+    CGRect bottom = [(NSValue *)[self fixedHalfFrame:@0] CGRectValue];
+    if (state == DSStageStateClosed || state == DSStageStateMinimized) {
+        bottom.origin.y = CGRectGetHeight([(NSValue *)[self screenBounds] CGRectValue]) + 80.0;
+    }
+    return [NSValue valueWithCGRect:bottom];
+}
+- (id)cornerRadiusForState:(id)arg1 { return [self stageCardCornerRadius]; }
+- (void)forgetStagedAppKeyboard {}
+- (BOOL)hasHostedApp { return 0;}
+- (void)bringTopStackAbovePrimaryShell {}
+- (void)ensureTopStackInfrastructure {}
+- (BOOL)cardIsParked:(id)arg1 { return 0;}
+- (void)setParked:(id)arg1 forCard:(id)arg2 {}
+- (void)blackout699WakeSoon:(id)arg1 why:(id)arg2 attempt:(id)arg3 {}
+- (void)blackout699Check:(id)arg1 why:(id)arg2 attempt:(id)arg3 {}
+- (id)offscreenCardFrame {
+    CGRect off = [(NSValue *)[self fixedHalfFrame:@0] CGRectValue];
+    off.origin.y = CGRectGetHeight([(NSValue *)[self screenBounds] CGRectValue]) + 80.0;
+    return [NSValue valueWithCGRect:off];
+}
+- (BOOL)cardMinimizedOnLeft:(id)arg1 {
+    if (arg1 == _topContainer) return _secondMinimizedLeft;
+    return _primaryMinimizedLeft;
+}
+- (id)cornerParkFrameForCard:(id)arg1 {
+    CGRect screen = [(NSValue *)[self screenBounds] CGRectValue];
+    CGFloat side = 56.0;
+    BOOL left = [self cardMinimizedOnLeft:arg1];
+    CGFloat x = left ? -(side + 36.0) : (CGRectGetWidth(screen) + 36.0);
+    CGFloat y = CGRectGetHeight(screen) + 28.0;
+    return [NSValue valueWithCGRect:CGRectMake(x, y, side, side)];
+}
+- (void)assignOppositeMinimizeSidesForHome {}
+- (id)openAppIconFrameOnLeft:(id)arg1 lift:(id)arg2 { return nil;}
+- (id)restingFrameForPrimaryCardState:(id)arg1 {
+    DSStageState state = (DSStageState)(uintptr_t)arg1;
+    if (state == DSStageStateOverlay) {
+        NSInteger half = _primaryHalf == 0 ? 0 : 1;
+        return [self fixedHalfFrame:@(half)];
+    }
+    return [self stageFrameForState:arg1];
+}
+- (id)primaryCardFrameInRoot { return nil;}
+- (BOOL)framesMatchWithinHalfPoint:(id)arg1 other:(id)arg2 { return 0;}
+- (BOOL)primaryCardHasCustomOverlayFrame { return 0;}
+- (void)setPrimaryCardFrameInRoot:(id)arg1 {}
+- (id)primaryHalfSnappedForCardFrame:(id)arg1 { return nil;}
+- (id)placedFrameForCard:(id)arg1 state:(id)arg2 {
+    DSStageContainerView *card = arg1;
+    DSStageState state = (DSStageState)(uintptr_t)arg2;
+    if (state == DSStageStateClosed) {
+        return [self offscreenCardFrame];
+    }
+    if ([self cardIsParked:card] || state == DSStageStateMinimized) {
+        return [self cornerParkFrameForCard:card];
+    }
+    if (card == _expandedCard && state == DSStageStateOverlay) {
+        return [self fullScreenStageFrame];
+    }
+    if (_floatActive && _frontCard && card == _frontCard) {
+        return [self frameForFloatRest:@(_floatRest)];
+    }
+    if (card == _floatContainer) {
+        if (_floatActive && _floatIsSplitCard) return [self splitPairFrame:@(_floatSplitHalf == 1 ? 1 : 0)];
+        if (_floatActive) return [self frameForFloatRest:@(_floatRest)];
+        return [NSValue valueWithCGRect:card.frame];
+    }
+    if (_stackSlotCount <= 1) {
+        if (state == DSStageStateOverlay) {
+            if (card == _container && [self primaryCardHasCustomOverlayFrame]) {
+                return [self primaryCardFrameInRoot];
+            }
+            return [self restingFrameForPrimaryCardState:arg2];
+        }
+        return [self stageFrameForState:arg2];
+    }
+    if (_splitMode && card == _splitMiddleCard && card != _frontCard) {
+        return [self floatCardCenteredFrame];
+    }
+    NSInteger half = [(NSNumber *)[self halfForContainer:card] integerValue];
+    if (_splitMode && card != _frontCard && (half == 0 || half == 1)) return [self splitPairFrame:@(half)];
+    return [self fixedHalfFrame:@(half)];
+}
+- (id)frameForHalf:(id)arg1 state:(id)arg2 { return nil;}
+- (id)visualHalfForCard:(id)arg1 { return nil;}
+- (id)halfForContainer:(id)arg1 { return nil;}
+- (id)containerOnHalf:(id)arg1 { return nil;}
+- (void)swapStackHalvesAnimated:(id)arg1 {}
+- (id)containerForSlot:(id)arg1 {
+    uintptr_t slot = (uintptr_t)arg1;
+    if (slot == 2) { return _topContainer; }
+    if (slot == 0) { return _container; }
+    return nil;
+}
+- (id)sceneHostForSlot:(id)arg1 {
+    uintptr_t slot = (uintptr_t)arg1;
+    if (slot == 2) { return _topSceneHost; }
+    if (slot == 0) { return _sceneHost; }
+    return nil;
+}
+- (void)setSceneHost:(id)arg1 forSlot:(id)arg2 {}
+- (void)defer719EnsureTouchObserver {}
+- (id)pickerForSlot:(id)arg1 {
+    uintptr_t slot = (uintptr_t)arg1;
+    if (slot == 2) { return _topPicker; }
+    if (slot == 0) { return _picker; }
+    return nil;
+}
+- (id)pickerForCard:(id)arg1 { return nil;}
+- (id)slotForPicker:(id)arg1 { return nil;}
+- (id)sceneHostForCard:(id)arg1 { return nil;}
+- (id)rootFrameOfCard:(id)arg1 { return nil;}
+- (BOOL)cardMatchesItsFrame:(id)arg1 { return 0;}
+- (id)fullScreenStageFrame {
+    return [NSValue valueWithCGRect:CGRectInset([(NSValue *)[self screenBounds] CGRectValue], kDSStackCardInset, kDSStackCardInset)];
+}
+- (id)frameJustInsideHalf:(id)arg1 { return nil;}
+- (id)floatCardFrameForHalf:(id)arg1 { return nil;}
+- (id)floatCardCenteredFrame { return nil;}
+- (id)frameForFloatRest:(id)arg1 {
+    NSInteger rest = [(NSNumber *)arg1 integerValue];
+    if (rest == 1) return [self floatCardFrameForHalf:@1];
+    if (rest == 2) return [self floatCardFrameForHalf:@0];
+    return [self floatCardCenteredFrame];
+}
+- (id)floatRestForFrame:(id)arg1 swapHalf:(id)arg2 { return nil;}
+- (void)clearSwapPreview {}
+- (void)previewSwapOfHalf:(id)arg1 direction:(id)arg2 {}
+- (void)swapFloatWithSplitHalf:(id)arg1 {}
+- (id)hoverFrameCenteredOn:(id)arg1 { return nil;}
+- (id)cardOnHalf:(id)arg1 { return nil;}
+- (void)updateStackChrome {}
+- (void)layoutHostedAppInSlot:(id)arg1 state:(id)arg2 {}
+- (void)placeTopRimAroundCard:(id)arg1 {}
+- (void)setTopRimHalf:(id)arg1 {}
+- (void)placeCard:(id)arg1 atFrame:(id)arg2 {}
+- (void)applyCombinedGeometryFix {}
+- (void)separateOverlappingSplitCards {}
+- (void)clampFloatCardToScreen {}
+- (void)keepSplitOutlinesOnTheirCards {}
+- (id)splitGeometryDebugLine { return nil;}
+- (id)splitGeometryFixedLine { return nil;}
+- (id)splitTopFixLine { return nil;}
+- (void)noteOutlineGlued:(id)arg1 {}
+- (void)layoutAllStackSlotsForState:(id)arg1 {
+    // A layout pass under the finger was snapping the card to a half and
+    // leaving the drag stuck in the middle of the screen.
+    if (!_stageDragActive) {
+        if (_stackSlotCount <= 1) {
+            [self placeCard:_container atFrame:[self placedFrameForCard:_container state:arg1]];
+            _container.cornerRadius = [(NSNumber *)[self stageCardCornerRadius] doubleValue];
+            if (_topContainer) _topContainer.hidden = YES;
+        } else {
+            CGFloat radius = [(NSNumber *)[self stageCardCornerRadius] doubleValue];
+            [self placeCard:_container atFrame:[self placedFrameForCard:_container state:arg1]];
+            _container.cornerRadius = radius;
+            _topContainer.hidden = NO;
+            [self placeCard:_topContainer atFrame:[self placedFrameForCard:_topContainer state:arg1]];
+            _topContainer.cornerRadius = radius;
+        }
+        if (_floatActive && _floatIsSplitCard && _floatContainer && _floatContainer != _frontCard && !_floatContainer.hidden) {
+            [self placeCard:_floatContainer atFrame:[self placedFrameForCard:_floatContainer state:arg1]];
+            _floatContainer.cornerRadius = [(NSNumber *)[self stageCardCornerRadius] doubleValue];
+            [self placeFloatRim];
+        }
+    } else if (_stackSlotCount <= 1) {
+        if (_topContainer) _topContainer.hidden = YES;
+    }
+    if (_stackSlotCount > 1) {
+        _picker.view.frame = [(UIView *)_container.contentView bounds];
+        _topPicker.view.frame = [(UIView *)_topContainer.contentView bounds];
+        if (![_sceneHost isHosting]) {
+            [_container setBackdropHidden:NO];
+            _picker.view.hidden = NO;
+            _picker.view.alpha = 1.0;
+            [(UIView *)_container.contentView bringSubviewToFront:_picker.view];
+        }
+        if (![_topSceneHost isHosting]) {
+            [_topContainer setBackdropHidden:NO];
+            _topPicker.view.hidden = NO;
+            _topPicker.view.alpha = 1.0;
+            [(UIView *)_topContainer.contentView bringSubviewToFront:_topPicker.view];
+        }
+    }
+    [self syncParkedCardVisibility];
+
+    CGFloat screenHeight = CGRectGetHeight([(NSValue *)[self screenBounds] CGRectValue]);
+    CGRect primaryPlaced = [(NSValue *)[self placedFrameForCard:_container state:arg1] CGRectValue];
+    if (!_container.hidden && CGRectGetMinY(primaryPlaced) < screenHeight - 1.0 &&
+        CGRectGetMaxY(primaryPlaced) > 1.0) {
+        _container.alpha = 1.0;
+    }
+    if (_topContainer && !_topContainer.hidden && _stackSlotCount >= kDSMaxStackSlots) {
+        CGRect topPlaced = [(NSValue *)[self placedFrameForCard:_topContainer state:arg1] CGRectValue];
+        if (CGRectGetMinY(topPlaced) < screenHeight - 1.0 && CGRectGetMaxY(topPlaced) > 1.0) {
+            _topContainer.alpha = 1.0;
+        }
+    }
+
+    BOOL keyboardVisible = _keyboardDrawnOutside || !CGRectIsEmpty([(NSValue *)_keyboardFrame CGRectValue]) ||
+                             _hostedKeyboardRequestBundle.length > 0 || _stagedKeyboardSlot >= 0;
+    [self applyHostedKeyboardChrome:@(keyboardVisible)];
+    _container.passThroughToHost = NO;
+    if (_topContainer) {
+        _topContainer.passThroughToHost = NO;
+    }
+    // Swapping the two cards exchanges the pan pointers but leaves each
+    // recogniser on the view it was created on. The rim then belongs to the
+    // wrong stage: one card cannot be dragged, and the other drags everywhere.
+    [self seatStagePans];
+
+    [self updateStackChrome];
+    [self layoutHostedAppInSlot:@0 state:arg1];
+    [self layoutHostedAppInSlot:@1 state:arg1];
+    if (_floatActive && [_floatSceneHost isHosting]) {
+        [self layoutHostedAppInSlot:@2 state:arg1];
+    }
+    [self bringFloatAboveSplit];
+    [self bringShelfToFront];
+    if (_stackSlotCount <= 1) [self hideTopStageOutline];
+    [self reapplyBottomKeyboardLift];
+    [self refreshSystemStatusBar];
+}
+- (void)presentPickerOnCard:(id)arg1 picker:(id)arg2 {}
+- (void)relinquishStackHost:(id)arg1 {}
+- (void)minimizeIndividualCard:(id)arg1 {}
+- (void)parkCard:(id)arg1 animated:(id)arg2 {}
+- (id)offscreenTopFrame { return nil;}
+- (void)addStageBesideParkedCardAnimated:(id)arg1 {}
+- (void)addSecondStageAnimated:(id)arg1 {}
+- (void)addSecondStageOnHalf:(id)arg1 animated:(id)arg2 {}
+- (void)dropEmptySecondCard {}
+- (void)promoteSecondCardToPrimary {}
+- (void)collapseToSingleTopStage {}
+- (void)collapseStackKeepingBottomApp:(id)arg1 {}
+- (BOOL)pickerVisibleOnSlot:(id)arg1 { return 0;}
+- (BOOL)isShowingAppPicker { return 0;}
+- (id)stageBundleIdentifier { return nil;}
+- (BOOL)isStageVisible { return (_state == 1 || _state == 2); }
+- (BOOL)isSplitMode { return _splitMode; }
+- (BOOL)shouldHideSystemHomeAffordance { return 0;}
+- (BOOL)stageOccupiesTop { return 0;}
+- (BOOL)shouldHideSystemStatusBar { return 0;}
+- (void)handleStatusBarPeekTap:(id)arg1 {}
+- (void)refreshSystemStatusBar {}
+- (void)peekSystemStatusBar {}
+- (void)animateSpring:(id)arg1 completion:(id)arg2 {}
+- (id)reasonStageCannotActivate { return nil;}
+- (id)activeOrientation { return nil;}
+- (id)frontApplication { return nil;}
+- (BOOL)pointIsPhoneRightCorner:(id)arg1 { return 0;}
+- (BOOL)pointIsHomeBar:(id)arg1 { return 0;}
+- (BOOL)pointIsTerminateBand:(id)arg1 { return 0;}
+- (BOOL)shouldSuppressSystemGestureAtPoint:(id)arg1 { return 0;}
+- (BOOL)shouldSuppressSystemGestureAtPoint:(id)arg1 velocity:(id)arg2 { return 0;}
+- (BOOL)pointIsOnRimCatchRing:(id)arg1 { return 0;}
+- (BOOL)gestureMovesLeftAlongTheBottom:(id)arg1 velocity:(id)arg2 { return 0;}
+- (BOOL)shouldWindowCaptureTouchAtPoint:(id)arg1 { return 0;}
+- (id)parkedCardForCornerPoint:(id)arg1 { return nil;}
+- (BOOL)gestureControllerShouldBegin:(id)arg1 atPoint:(id)arg2 { return 0;}
+- (BOOL)corner771On { return 0;}
+- (BOOL)corner771ClaimPull:(id)arg1 card:(id)arg2 at:(id)arg3 { return 0;}
+- (void)corner771QueuedPullChanged:(id)arg1 {}
+- (void)corner771RunQueuedRestore:(id)arg1 gen:(id)arg2 tries:(id)arg3 {}
+- (BOOL)edge822RefusePull:(id)arg1 at:(id)arg2 { return 0;}
+- (void)restore727Refused:(id)arg1 at:(id)arg2 {}
+- (BOOL)adoptSystemEdgePull:(id)arg1 { return 0;}
+- (void)grab733ClaimPullAt:(id)arg1 {}
+- (void)handleSystemPull:(id)arg1 {}
+- (void)releaseSystemPull {}
+- (void)gestureControllerDidBegin:(id)arg1 {}
+- (BOOL)gestureIsDiagonalInwardFromLeft:(id)arg1 translation:(id)arg2 velocity:(id)arg3 { return 0;}
+- (BOOL)gestureIsDiagonalCornerRestore:(id)arg1 velocity:(id)arg2 { return 0;}
+- (BOOL)touch:(id)arg1 isBottomCornerOfCard:(id)arg2 fromLeft:(id)arg3 { return 0;}
+- (void)setPullBlur:(id)arg1 onCard:(id)arg2 {}
+- (void)presentDragTileForCard:(id)arg1 frame:(id)arg2 blur:(id)arg3 {}
+- (void)clearDragTileOnCard:(id)arg1 {}
+- (void)followMinimizedRestore:(id)arg1 translation:(id)arg2 {}
+- (void)gestureController:(id)arg1 didUpdateTranslation:(id)arg2 {}
+- (void)finishCornerRestoreOfCard:(id)arg1 {}
+- (BOOL)onScreenCardCanTakeEitherHalf:(id)arg1 { return 0;}
+- (void)seatCard:(id)arg1 onHalf:(id)arg2 leavingTheOtherHalfFree:(id)arg3 {}
+- (id)halfForRestoringCard:(id)arg1 fingerHalf:(id)arg2 { return nil;}
+- (void)restoreMinimizedStageAnimated:(id)arg1 {}
+- (void)gestureController:(id)arg1 didEndWithTranslation:(id)arg2 velocity:(id)arg3 {}
+- (void)gestureControllerDidCancel:(id)arg1 {}
+- (void)cancelTracking {}
+- (void)animateHostSnapshotToFullScreen {}
+- (void)discardHostSnapshotAnimated:(id)arg1 {}
+- (void)enterStateOverlayAnimated:(id)arg1 {}
+- (void)enterStateOverlayAnimated:(id)arg1 keepingParkedCard:(id)arg2 {}
+- (void)minimizeAnimated:(id)arg1 {}
+- (void)openStageAnimated:(id)arg1 {}
+- (void)closeStageAnimated:(id)arg1 {}
+- (void)teardownStageApp {}
+- (void)publishStageStateForBundleIdentifier:(id)arg1 frame:(id)arg2 active:(id)arg3 {}
+- (id)searchKeyboardDebugLine:(id)arg1 attempt:(id)arg2 picker:(id)arg3 { return nil;}
+- (void)noteSearchKeyboardDebug:(id)arg1 {}
+- (void)refreshKeyboardDebugLabel {}
+- (id)bundleForKeyboardHash:(id)arg1 { return nil;}
+- (id)keys674HostedBundleForSceneIdentifier:(id)arg1 { return nil;}
+- (BOOL)isHostingSceneIdentifier:(id)arg1 { return 0;}
+- (void)noteKeyboardDebugFromApp:(id)arg1 {}
+- (void)noteStagedKeyResult:(id)arg1 {}
+- (void)noteAppDylibSignal:(id)arg1 listening:(id)arg2 loaded:(id)arg3 remote:(id)arg4 {}
+- (BOOL)hostedAppHasStageDylib:(id)arg1 { return 0;}
+- (BOOL)hostedAppReportedRemoteKeyboard:(id)arg1 { return 0;}
+- (void)layoutStageForState:(id)arg1 { [self layoutAllStackSlotsForState:arg1]; }
+- (void)showPickerImmediately {}
+- (void)appPickerNeedsKeyWindowForSearch:(id)arg1 {}
+- (void)ensurePickerSearchKeyboard:(id)arg1 slot:(id)arg2 generation:(id)arg3 attempt:(id)arg4 {}
+- (void)appPickerDidEndSearch:(id)arg1 {}
+- (BOOL)appPickerShouldWaitBeforeSearchEditing:(id)arg1 { return 0;}
+- (void)appPicker:(id)arg1 didSelectEntry:(id)arg2 fromView:(id)arg3 {}
+- (void)appPicker:(id)arg1 didHoldEntry:(id)arg2 fromView:(id)arg3 {}
+- (void)launchEntry:(id)arg1 {}
+- (void)launchEntry:(id)arg1 slot:(id)arg2 {}
+- (id)launchPlaceholderForSlot:(id)arg1 { return nil;}
+- (void)setLaunchPlaceholder:(id)arg1 forSlot:(id)arg2 {}
+- (void)presentLaunchPlaceholderForEntry:(id)arg1 slot:(id)arg2 {}
+- (void)dismissLaunchPlaceholderForSlot:(id)arg1 {}
+- (void)attachHostedAppForSlot:(id)arg1 {}
+- (void)returnFrontToWhereItWas {}
+- (void)exitToPickerAnimated:(id)arg1 {}
+- (void)exitToPickerAnimated:(id)arg1 slot:(id)arg2 {}
+- (void)launchFullscreen:(id)arg1 {}
+- (void)rotateStageBy:(id)arg1 {}
+- (void)applyStageRotation {}
+- (void)applyOpenAppIcon:(id)arg1 host:(id)arg2 parked:(id)arg3 onLeft:(id)arg4 lift:(id)arg5 {}
+- (void)showStashedAppIcon:(id)arg1 onLeft:(id)arg2 {}
+- (void)updateOpenAppIcon {}
+- (void)updateHomeAffordance {}
+- (void)scheduleAutoKillForHost:(id)arg1 {}
+- (void)cancelAutoKill {}
+- (void)syncParkedCardVisibility {}
+- (void)hideParkedCardsCompletely {}
+- (void)anim698RemoveFlightForCard:(id)arg1 {}
+- (BOOL)anim698FlyCard:(id)arg1 duration:(id)arg2 options:(id)arg3 finishFirst:(id)arg4 layout:(id)arg5 completion:(id)arg6 { return 0;}
+- (void)anim702Track:(id)arg1 {}
+- (void)anim702Stop:(id)arg1 {}
+- (void)anim702StopRunning:(id)arg1 {}
+- (BOOL)anim702FlyCard:(id)arg1 finishFirst:(id)arg2 layout:(id)arg3 completion:(id)arg4 { return 0;}
+- (void)anim702HandOffPictureForCard:(id)arg1 {}
+- (BOOL)anim702ExpandPrimaryWithLayout:(id)arg1 completion:(id)arg2 { return 0;}
+- (void)drag702TakeCard:(id)arg1 recognizer:(id)arg2 {}
+- (void)drag702FreezeCard:(id)arg1 {}
+- (BOOL)drag702Holds:(id)arg1 { return 0;}
+- (void)drag702End {}
+- (BOOL)kbmin702SourceIsStaged:(id)arg1 { return 0;}
+- (id)kbmin702Refusal:(id)arg1 { return nil;}
+- (void)kbmin702Note:(id)arg1 frame:(id)arg2 source:(id)arg3 {}
+- (void)kbmin702Minimise:(id)arg1 {}
+- (void)minimiseVisibleStages:(id)arg1 {}
+- (id)stuck727BusyReason { return nil;}
+- (id)stuck727ProblemForCard:(id)arg1 want:(id)arg2 have:(id)arg3 { return nil;}
+- (void)stuck727Check:(id)arg1 {}
+- (void)restore726Say:(id)arg1 {}
+- (void)restore726Check {}
+- (BOOL)outside707Blocked:(id)arg1 why:(id)arg2 { return 0;}
+- (void)outside707NoteTouchAt:(id)arg1 {}
+- (void)multi702Quiet:(id)arg1 {}
+- (BOOL)focus704CardLive:(id)arg1 { return 0;}
+- (void)focus704NoteKeys:(id)arg1 source:(id)arg2 {}
+- (void)focus704Schedule {}
+- (id)focus704TypingCard:(id)arg1 { return nil;}
+- (void)focus704Evaluate:(id)arg1 {}
+- (BOOL)kb720On { return 0;}
+- (BOOL)kb720Typing { return 0;}
+- (void)kb720Act:(id)arg1 {}
+- (void)kb723Act:(id)arg1 {}
+- (BOOL)kb723Ready { return 0;}
+- (BOOL)kb723CardOK:(id)arg1 { return 0;}
+- (BOOL)kb723IsMessages:(id)arg1 { return 0;}
+- (void)kb723SelfCheckLater {}
+- (void)kb723SelfCheck {}
+- (BOOL)kb707Owns { return 0;}
+- (BOOL)kb707Gate { return 0;}
+- (void)kb707Schedule {}
+- (void)kb707QueueCheck:(id)arg1 {}
+- (id)kb707KeysForCard:(id)arg1 { return nil;}
+- (id)kb707LiftForCard:(id)arg1 keyboard:(id)arg2 { return nil;}
+- (void)kb707Animate:(id)arg1 {}
+- (void)kb707Restore:(id)arg1 animated:(id)arg2 {}
+- (void)kb707Evaluate:(id)arg1 {}
+- (BOOL)corner707Side:(id)arg1 forCard:(id)arg2 why:(id)arg3 { return 0;}
+- (BOOL)focus705On { return 0;}
+- (BOOL)focus705UpperSearchStill { return 0;}
+- (id)perf705GaugeLine { return nil;}
+- (void)minimizeCard:(id)arg1 toCornerAnimated:(id)arg2 {}
+- (void)spam700Note:(id)arg1 why:(id)arg2 {}
+- (void)spam700MinimiseCompletion:(id)arg1 gen:(id)arg2 body:(id)arg3 {}
+- (void)animateEaseIntoCorner:(id)arg1 completion:(id)arg2 {}
+- (void)stopDragMotionForCard:(id)arg1 {}
+- (void)stopMinimizedMotionForCard:(id)arg1 {}
+- (void)minimizeDraggedCard:(id)arg1 fromHalf:(id)arg2 onLeft:(id)arg3 animated:(id)arg4 {}
+- (BOOL)velocityIsQuickCornerSwipe:(id)arg1 onLeft:(id)arg2 { return 0;}
+- (id)cornerApproachForCardFrame:(id)arg1 finger:(id)arg2 { return nil;}
+- (id)terminateApproachForCardFrame:(id)arg1 finger:(id)arg2 { return nil;}
+- (void)setTerminateHintAmount:(id)arg1 {}
+- (void)setTerminateHintVisible:(id)arg1 {}
+- (id)rememberedPictureForCard:(id)arg1 { return nil;}
+- (void)setRememberedPicture:(id)arg1 forCard:(id)arg2 {}
+- (void)rememberPictureForCard:(id)arg1 {}
+- (void)showRememberedPictureOnCard:(id)arg1 {}
+- (void)discardRememberedPictureForCard:(id)arg1 {}
+- (void)freezeHostedContentsForDrag:(id)arg1 {}
+- (BOOL)dragFrame:(id)arg1 wantsSwapForCard:(id)arg2 { return 0;}
+- (id)frame:(id)arg1 softenedWithVelocity:(id)arg2 towardCorner:(id)arg3 towardHome:(id)arg4 { return nil;}
+- (void)updateFacingRimPulseForCard:(id)arg1 frame:(id)arg2 velocity:(id)arg3 towardCorner:(id)arg4 towardHome:(id)arg5 {}
+- (void)clearFacingRimPulse {}
+- (void)pulseRimUnderFloatFrame:(id)arg1 {}
+- (void)updateSwapGhostVisible:(id)arg1 {}
+- (void)updateDragGhostForFrame:(id)arg1 red:(id)arg2 visible:(id)arg3 {}
+- (void)finishDismissStage {}
+- (void)dismissStageCompletelyAnimated:(id)arg1 {}
+- (void)terminateFrontStageAnimated:(id)arg1 {}
+- (void)terminateDraggedCard:(id)arg1 animated:(id)arg2 {}
+- (void)setSceneHost:(id)arg1 forCard:(id)arg2 {}
+- (void)placeFloatRim {}
+- (id)frontStageCard { return nil;}
+- (void)bringFloatAboveSplit {}
+- (id)rimGrabBandForCard:(id)arg1 { return nil;}
+- (BOOL)screenPointHitsFloatingStage:(id)arg1 { return 0;}
+- (void)ensureFloatInfrastructure {}
+- (void)refitHost:(id)arg1 onCard:(id)arg2 {}
+- (void)refitLiveStageHosts {}
+- (void)scheduleLiveStageRefit {}
+- (void)resizeHostOnCard:(id)arg1 toFrame:(id)arg2 throttle:(id)arg3 {}
+- (void)matchHostAndOutlineToCard:(id)arg1 {}
+- (void)detachFloatHostFromCard:(id)arg1 {}
+- (void)bindSplitStageHosts {}
+- (void)updateTopStageGeometry:(id)arg1 {}
+- (void)closeSplitPastCollapseLimit {}
+- (id)tallFrameForTopSplitCard { return nil;}
+- (void)prepareTopSplitAppForUncover {}
+- (void)stickTopSplitCardToBottomFrame:(id)arg1 {}
+- (void)restoreSplitContentAfterGrow {}
+- (void)pressHomeButton {}
+- (void)showHomeScreenBehindSplit {}
+- (void)pressHomeForSplitAttempt:(id)arg1 {}
+- (void)moveParkedSecondCardOntoPrimaryWithoutLayout {}
+- (void)seatStagePans {}
+- (void)keepOnlyTheParkedAppAfterSplit {}
+- (BOOL)viewIsHomeScreenChrome:(id)arg1 { return 0;}
+- (void)ejectHomeScreenFromView:(id)arg1 depth:(id)arg2 homeRoot:(id)arg3 {}
+- (id)homeScreenRootForEject { return nil;}
+- (void)ejectHomeScreenFromStageWindow {}
+- (void)hideStageChromeAfterSplitHandoffKeepingHost:(id)arg1 {}
+- (void)leaveSplitSendingTopAppFullScreenFromBottomCard:(id)arg1 minimizeBottom:(id)arg2 onLeft:(id)arg3 animated:(id)arg4 {}
+- (void)dismissFloatStageAnimated:(id)arg1 terminate:(id)arg2 {}
+- (void)presentHoverStageFromPoint:(id)arg1 {}
+- (id)cardForStagePan:(id)arg1 { return nil;}
+- (BOOL)gestureRecognizerShouldBegin:(id)arg1 { return 0;}
+- (BOOL)isStagePanRecognizer:(id)arg1 { return 0;}
+- (BOOL)gestureRecognizer:(id)arg1 shouldBeRequiredToFailByGestureRecognizer:(id)arg2 { return 0;}
+- (BOOL)gestureRecognizer:(id)arg1 shouldReceiveTouch:(id)arg2 { return 0;}
+- (void)handleStagePan:(id)arg1 {}
+- (void)handleStagePan697Body:(id)arg1 {}
+- (BOOL)polish706On { return 0;}
+- (BOOL)drag706FlickIsCornerSwipe:(id)arg1 finger:(id)arg2 translation:(id)arg3 onLeft:(id)arg4 { return 0;}
+- (void)drag706DragFinished {}
+- (BOOL)drag706FingerDown { return 0;}
+- (BOOL)drag706KeyboardAround { return 0;}
+- (BOOL)lift802KeysJustWentDown:(id)arg1 { return 0;}
+- (id)drag706ProblemForCard:(id)arg1 keyboard:(id)arg2 { return nil;}
+- (void)drag706Check:(id)arg1 {}
+- (void)snapBackToLayoutForState:(id)arg1 {}
+- (void)bringShelfToFront {}
+- (void)noteStageWindowIdle {}
+- (id)bundleIdentifierOnHalf:(id)arg1 { return nil;}
+- (void)rememberStagedBundleOfHost:(id)arg1 inSet:(id)arg2 {}
+- (id)picker740BundleOfScene:(id)arg1 { return nil;}
+- (id)picker740FullScreenBundles { return nil;}
+- (void)refreshPickerAvailability {}
+- (BOOL)bundleIsAlreadyStaged:(id)arg1 excludingSlot:(id)arg2 { return 0;}
+- (void)refreshShelf {}
+- (void)settlePickerKeyboard {}
+- (void)finishPickerLayoutAnimated:(id)arg1 generation:(id)arg2 settleKeyboard:(id)arg3 {}
+- (void)clearStoredLiftForSlot:(id)arg1 {}
+- (void)refreshCardGeometry:(id)arg1 {}
+- (void)rebuildStageOutline {}
+- (void)resetStageGeometryAfterHostedApp {}
+- (void)roundPicker:(id)arg1 onCard:(id)arg2 {}
+- (void)presentPickerOnHalf:(id)arg1 animated:(id)arg2 {}
+- (void)revealHalf:(id)arg1 animated:(id)arg2 {}
+- (id)slotForHalf:(id)arg1 { return nil;}
+- (void)returnHalfToPicker:(id)arg1 {}
+- (id)seedFrameAtPoint:(id)arg1 { return nil;}
+- (id)halfForNewStagePoint:(id)arg1 { return nil;}
+- (BOOL)oneHostedAppOnTopHalf { return 0;}
+- (BOOL)pointIsNewStageSplitZone:(id)arg1 { return 0;}
+- (void)beginSplitUnderTopAppFromFinger:(id)arg1 {}
+- (id)stashHolder { return nil;}
+- (void)holdHostViewAtStageSize:(id)arg1 {}
+- (void)returnHostView:(id)arg1 toCard:(id)arg2 {}
+- (void)parkStashedHost:(id)arg1 onLeft:(id)arg2 {}
+- (void)parkStashedHostsOntoCards {}
+- (void)presentSplitPickerFromFinger:(id)arg1 onCard:(id)arg2 half:(id)arg3 {}
+- (BOOL)newStageDropHasRoom { return 0;}
+- (void)showNewStageHintAtPoint:(id)arg1 {}
+- (void)hideNewStageHint {}
+- (void)handleNewStageDrag:(id)arg1 atPoint:(id)arg2 {}
+- (void)finishFingerStagePresentation:(id)arg1 {}
+- (void)presentPickerFromFinger:(id)arg1 onHalf:(id)arg2 {}
+- (void)addSecondStageFromFinger:(id)arg1 onHalf:(id)arg2 {}
+- (void)addStageFromFinger:(id)arg1 besideParkedOnHalf:(id)arg2 {}
+- (void)beginStageFromFinger:(id)arg1 onHalf:(id)arg2 {}
+- (void)beginStageOnHalf:(id)arg1 {}
+- (void)noteSceneDestroyedForBundleIdentifier:(id)arg1 {}
+- (void)holdPictureOfCard:(id)arg1 {}
+- (void)handleCardWakeTap:(id)arg1 {}
+- (void)dropHeldPictureOnCard:(id)arg1 {}
+- (void)keepMinimizedCardsBackgrounded {}
+- (void)restoreParkedHostsAfterHomeGesture {}
+- (void)home731Track:(id)arg1 {}
+- (void)noteHomeGestureEnded:(id)arg1 {}
+- (BOOL)sceneIdentifier:(id)arg1 matchesHost:(id)arg2 { return 0;}
+- (void)noteHostedSceneIdentifier:(id)arg1 covered:(id)arg2 {}
+- (void)keepOnScreenStageInsideCardForSceneIdentifier:(id)arg1 {}
+- (void)tuckOpenStageAwayForHomeGesture {}
+- (void)slide728ParkHidden:(id)arg1 {}
+- (void)noteHomeGestureBegan:(id)arg1 {}
+- (void)noteStageUse {}
+- (void)noteDisplayDidTurnOff {}
+- (void)lock808NoteBacklight:(id)arg1 source:(id)arg2 {}
+- (void)showIntroIfNeeded {}
+- (id)state { return @(_state); }
++ (instancetype)sharedManager {
+  dispatch_once(&_sharedManagerToken, ^{
+    _sharedManagerShared = [DSStageManager new];
+  });
+  return _sharedManagerShared;
+}
+- (id)sharedManager { return [DSStageManager sharedManager]; }
+- (void)setSystemEdgePullAvailable:(id)arg1 { _sSystemEdgePullAvailable = [arg1 boolValue]; }
+@end

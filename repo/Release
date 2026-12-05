@@ -1,0 +1,7 @@
+Origin: DynamicStage Repo
+Label: DynamicStage Repo
+Suite: stable
+Codename: ios
+Architectures: iphoneos-arm64
+Components: main
+Description: Sileo repository for DynamicStage v4.5.918
